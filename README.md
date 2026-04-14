@@ -58,7 +58,7 @@ https://github.com/SravyaKolli19/KeshavSoftTask
 and  
 👉 netlify live link :
 ```
-https://lovely-gecko-85887d.netlify.app/
+https://celebrated-capybara-1ee360.netlify.app/
 ```
 ---
 ## 📸 Pages Description
