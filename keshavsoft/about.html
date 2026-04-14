@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lumina — About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: rgba(255,255,255,0.05);
+      --surface-hover: rgba(255,255,255,0.09);
+      --border: rgba(255,255,255,0.10);
+      --text: #f0f0f5;
+      --muted: rgba(240,240,245,0.55);
+      --accent1: #5e9bfc;
+      --accent2: #c97bfc;
+      --accent3: #5ef5c8;
+      --accent4: #fc9b5e;
+      --radius: 22px;
+      --radius-sm: 14px;
+      --blur: blur(28px);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Nunito', sans-serif; overflow-x: hidden; }
+
+    .bg-orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.16; animation: drift 18s ease-in-out infinite alternate; }
+    .orb-1 { width: 550px; height: 550px; background: var(--accent2); top: -100px; right: -100px; animation-delay: 0s; }
+    .orb-2 { width: 450px; height: 450px; background: var(--accent3); bottom: 10%; left: -100px; animation-delay: -8s; }
+    .orb-3 { width: 350px; height: 350px; background: var(--accent1); top: 50%; left: 40%; animation-delay: -4s; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(35px,25px) scale(1.06); } }
+
+    /* Navbar — same as index */
+    .navbar-ios {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 48px); max-width: 1100px;
+      background: rgba(10,10,15,0.65);
+      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 14px 28px; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .navbar-ios.scrolled { background: rgba(10,10,15,0.88); box-shadow: 0 8px 40px rgba(0,0,0,0.4); }
+    .nav-logo { font-family: 'Syne',sans-serif; font-weight: 800; font-size: 1.3rem; background: linear-gradient(135deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .nav-link-pill { color:var(--muted); text-decoration:none; font-weight:600; font-size:0.88rem; padding:8px 16px; border-radius:50px; transition:all 0.3s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .nav-link-pill:hover,.nav-link-pill.active { color:var(--text); background:var(--surface-hover); }
+    .nav-link-pill.active { background:linear-gradient(135deg,rgba(94,155,252,0.2),rgba(201,123,252,0.2)); color:var(--accent1); }
+    .nav-cta { background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#fff !important; border-radius:50px; padding:9px 22px !important; font-weight:700; font-size:0.85rem; box-shadow:0 4px 20px rgba(94,155,252,0.3); transition:all 0.3s ease; }
+    .nav-cta:hover { transform:scale(1.04); box-shadow:0 6px 30px rgba(94,155,252,0.5); }
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:6px; background:none; border:none; }
+    .ham-line { width:22px; height:2px; background:var(--text); border-radius:2px; }
+    @media(max-width:768px){ .nav-hamburger{display:flex;} .nav-links{display:none;} }
+
+    .page-content { position: relative; z-index: 1; padding-top: 110px; }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+
+    /* ── Page Header ── */
+    .page-header {
+      padding: 80px 0 70px;
+      text-align: center;
+      animation: fadeSlideDown 0.9s cubic-bezier(0.25,0.46,0.45,0.94) both;
+    }
+    .page-eyebrow {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent2); margin-bottom: 16px; display: block;
+    }
+    .page-heading {
+      font-family: 'Syne',sans-serif; font-weight: 800;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      letter-spacing: -0.03em; line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent1) 0%, var(--accent2) 50%, var(--accent3) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradientShift 4s ease-in-out infinite alternate;
+    }
+    @keyframes gradientShift { from{background-position:0% 50%;} to{background-position:100% 50%;} }
+    .page-sub { color:var(--muted); font-size:1.1rem; max-width:500px; margin:0 auto; line-height:1.75; }
+
+    @keyframes fadeSlideDown { from{opacity:0;transform:translateY(-20px);} to{opacity:1;transform:translateY(0);} }
+
+    .fade-in-up { opacity:0; transform:translateY(28px); transition:opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .fade-in-up.visible { opacity:1; transform:translateY(0); }
+
+    /* ── Mission Glass Card ── */
+    .mission-section { padding: 60px 0 80px; }
+    .mission-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 60px 52px;
+      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+      position: relative; overflow: hidden;
+    }
+    .mission-card::after {
+      content: '✦';
+      position: absolute; right: 52px; top: 40px;
+      font-size: 6rem; opacity: 0.04;
+      font-family: 'Syne',sans-serif;
+    }
+    .mission-label {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--accent2); margin-bottom: 18px; display: block;
+    }
+    .mission-title {
+      font-family: 'Syne',sans-serif; font-weight: 800;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      line-height: 1.2; margin-bottom: 22px; letter-spacing: -0.02em;
+    }
+    .mission-body { color:var(--muted); font-size:1rem; line-height:1.85; max-width:600px; }
+    .mission-divider { width:48px; height:3px; border-radius:2px; background:linear-gradient(90deg,var(--accent1),var(--accent2)); margin: 28px 0; }
+
+    /* ── Values Grid ── */
+    .values-section { padding: 60px 0 80px; }
+    .section-eyebrow { font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent1); margin-bottom:12px; display:block; }
+    .section-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(1.8rem,4vw,2.8rem); letter-spacing:-0.02em; line-height:1.15; margin-bottom:16px; }
+
+    .value-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      backdrop-filter: var(--blur);
+      height: 100%;
+      transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+      position: relative; overflow: hidden;
+    }
+    .value-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,0.2);
+      background: var(--surface-hover);
+      box-shadow: 0 16px 50px rgba(0,0,0,0.3);
+    }
+    .value-num {
+      font-family: 'Syne',sans-serif; font-size: 3rem; font-weight: 800;
+      opacity: 0.07; position: absolute; top: 14px; right: 20px; line-height: 1;
+    }
+    .value-icon { font-size: 1.6rem; margin-bottom: 18px; display: block; }
+    .value-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:10px; }
+    .value-desc { color:var(--muted); font-size:0.875rem; line-height:1.7; }
+
+    /* ── Timeline ── */
+    .journey-section { padding: 60px 0 80px; }
+    .timeline { position: relative; padding-left: 40px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 12px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent1), var(--accent2), var(--accent3));
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative; margin-bottom: 40px;
+      transition: all 0.4s ease;
+    }
+    .timeline-dot {
+      position: absolute; left: -34px; top: 6px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent1);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 12px rgba(94,155,252,0.5);
+      transition: all 0.3s ease;
+    }
+    .timeline-item:nth-child(2) .timeline-dot { background: var(--accent2); box-shadow: 0 0 12px rgba(201,123,252,0.5); }
+    .timeline-item:nth-child(3) .timeline-dot { background: var(--accent3); box-shadow: 0 0 12px rgba(94,245,200,0.5); }
+    .timeline-item:nth-child(4) .timeline-dot { background: var(--accent4); box-shadow: 0 0 12px rgba(252,155,94,0.5); }
+    .timeline-item:hover .timeline-dot { transform: scale(1.4); }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 24px 26px;
+      backdrop-filter: var(--blur);
+      transition: all 0.35s ease;
+    }
+    .timeline-item:hover .timeline-card {
+      background: var(--surface-hover);
+      border-color: rgba(255,255,255,0.18);
+      transform: translateX(6px);
+    }
+    .timeline-year {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent1); margin-bottom: 8px;
+    }
+    .timeline-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:6px; }
+    .timeline-desc { color:var(--muted); font-size:0.875rem; line-height:1.65; }
+
+    /* ── Team Section ── */
+    .team-section { padding: 60px 0 80px; }
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      backdrop-filter: var(--blur);
+      transition: all 0.45s cubic-bezier(0.25,0.46,0.45,0.94);
+      height: 100%;
+    }
+    .team-card:hover {
+      transform: translateY(-8px);
+      background: var(--surface-hover);
+      border-color: rgba(255,255,255,0.2);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+    .team-avatar {
+      width: 76px; height: 76px; border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      border: 2px solid var(--border);
+      transition: all 0.35s ease;
+    }
+    .team-card:hover .team-avatar { transform: scale(1.08); border-color: rgba(255,255,255,0.25); }
+    .av-1 { background: linear-gradient(135deg, rgba(94,155,252,0.2), rgba(201,123,252,0.2)); }
+    .av-2 { background: linear-gradient(135deg, rgba(94,245,200,0.2), rgba(94,155,252,0.2)); }
+    .av-3 { background: linear-gradient(135deg, rgba(252,155,94,0.2), rgba(252,94,150,0.2)); }
+    .av-4 { background: linear-gradient(135deg, rgba(201,123,252,0.2), rgba(94,245,200,0.2)); }
+    .team-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:4px; }
+    .team-role { color:var(--muted); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:14px; }
+    .team-bio { color:var(--muted); font-size:0.85rem; line-height:1.65; }
+
+    /* ── CTA Strip ── */
+    .cta-section { padding: 80px 0; }
+    .cta-card {
+      background: linear-gradient(135deg, rgba(94,155,252,0.1), rgba(201,123,252,0.1));
+      border: 1px solid rgba(94,155,252,0.25);
+      border-radius: 28px;
+      padding: 70px 52px;
+      text-align: center;
+      position: relative; overflow: hidden;
+      backdrop-filter: var(--blur);
+    }
+    .cta-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(94,155,252,0.06), transparent 70%);
+    }
+    .cta-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2rem,4vw,3.2rem); letter-spacing:-0.02em; margin-bottom:16px; position:relative; }
+    .cta-sub { color:var(--muted); font-size:1rem; max-width:460px; margin:0 auto 36px; line-height:1.75; position:relative; }
+    .btn-ios-primary { background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#fff; border:none; border-radius:50px; padding:16px 38px; font-family:'Nunito',sans-serif; font-weight:700; font-size:0.95rem; cursor:pointer; transition:all 0.35s cubic-bezier(0.25,0.46,0.45,0.94); box-shadow:0 6px 30px rgba(94,155,252,0.35); text-decoration:none; display:inline-block; position:relative; }
+    .btn-ios-primary:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 12px 45px rgba(94,155,252,0.5); color:#fff; }
+
+    /* ── Footer ── */
+    .footer-ios { border-top:1px solid var(--border); padding:52px 0 40px; margin-top:40px; }
+    .footer-brand { font-family:'Syne',sans-serif; font-weight:800; font-size:1.5rem; background:linear-gradient(135deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:10px; }
+    .footer-tagline { color:var(--muted); font-size:0.85rem; margin-bottom:28px; }
+    .footer-link { color:var(--muted); text-decoration:none; font-size:0.875rem; transition:color 0.2s; display:block; margin-bottom:10px; }
+    .footer-link:hover { color:var(--text); }
+    .footer-heading { font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); margin-bottom:18px; }
+    .footer-bottom { border-top:1px solid var(--border); padding-top:28px; margin-top:40px; color:var(--muted); font-size:0.8rem; }
+  </style>
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  </div>
+
+  <nav class="navbar-ios" id="mainNav">
+    <a href="index.html" class="nav-logo">✦ Lumina</a>
+    <div class="nav-links">
+      <a href="index.html"  class="nav-link-pill">Home</a>
+      <a href="about.html"  class="nav-link-pill active">About</a>
+      <a href="contact.html" class="nav-link-pill">Contact</a>
+      <a href="contact.html" class="nav-link-pill nav-cta">Get Started →</a>
+    </div>
+    <button class="nav-hamburger"><span class="ham-line"></span><span class="ham-line"></span><span class="ham-line"></span></button>
+  </nav>
+
+  <main class="page-content">
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <span class="page-eyebrow">Our Story</span>
+        <h1 class="page-heading">We're on a mission to<br><span class="gradient-text">redefine travel</span></h1>
+        <p class="page-sub">A small team with a big vision — creating unforgettable travel experiences across the world that actually feel good to use.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Mission -->
+    <section class="mission-section">
+      <div class="container">
+        <div class="mission-card fade-in-up">
+          <div class="row">
+            <div class="col-lg-7">
+              <span class="mission-label">Our Mission</span>
+              <h2 class="mission-title">Great travel should<br>feel effortless — yet<br>utterly unforgettable</h2>
+              <div class="mission-divider"></div>
+              <p class="mission-body">
+                We believe travel should be smooth, exciting, and stress-free. From planning to return, we handle everything so you can focus on creating memories.
+              </p>
+            </div>
+            <div class="col-lg-4 offset-lg-1 d-flex flex-column justify-content-center mt-4 mt-lg-0">
+              <div class="row g-3 text-center">
+                <div class="col-6">
+                  <div style="background:var(--surface-hover);border:1px solid var(--border);border-radius:16px;padding:24px 16px;">
+                    <div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">50+</div>
+                    <div style="color:var(--muted);font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Projects</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div style="background:var(--surface-hover);border:1px solid var(--border);border-radius:16px;padding:24px 16px;">
+                    <div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">4</div>
+                    <div style="color:var(--muted);font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Team Members</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div style="background:var(--surface-hover);border:1px solid var(--border);border-radius:16px;padding:24px 16px;">
+                    <div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--accent3),var(--accent1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">3yr</div>
+                    <div style="color:var(--muted);font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Experience</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div style="background:var(--surface-hover);border:1px solid var(--border);border-radius:16px;padding:24px 16px;">
+                    <div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--accent4),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">100%</div>
+                    <div style="color:var(--muted);font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Responsive</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="values-section">
+      <div class="container">
+        <div class="text-center mb-5 fade-in-up">
+          <span class="section-eyebrow">What Drives Us</span>
+          <h2 class="section-title">Our travel values</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-3 col-sm-6 fade-in-up" style="transition-delay:0.05s">
+            <div class="value-card">
+              <div class="value-num">01</div>
+              <span class="value-icon">🎯</span>
+              <h3 class="value-title">Trusted Planning </h3>
+              <p class="value-desc">Every journey is carefully planned to ensure smooth and stress-free travel experiences.</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6 fade-in-up" style="transition-delay:0.1s">
+            <div class="value-card">
+              <div class="value-num">02</div>
+              <span class="value-icon">🌊</span>
+              <h3 class="value-title">Seamless Experience</h3>
+              <p class="value-desc">From booking to return, every step of your journey flows effortlessly.</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6 fade-in-up" style="transition-delay:0.15s">
+            <div class="value-card">
+              <div class="value-num">03</div>
+              <span class="value-icon">🔮</span>
+              <h3 class="value-title">Transparent Pricing</h3>
+              <p class="value-desc">No hidden costs — clear pricing and honest travel guidance at every step.</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6 fade-in-up" style="transition-delay:0.2s">
+            <div class="value-card">
+              <div class="value-num">04</div>
+              <span class="value-icon">⚡</span>
+              <h3 class="value-title">Reliable Support</h3>
+              <p class="value-desc">Our team is always available to assist you anytime, anywhere during your journey.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey / Timeline -->
+    <section class="journey-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-5 mb-lg-0 fade-in-up">
+            <span class="section-eyebrow">How We Work</span>
+            <h2 class="section-title">Your travel<br>journey</h2>
+            <p style="color:var(--muted);font-size:0.95rem;line-height:1.75;margin-top:16px;">
+              From planning to your return journey — every step is carefully handled to give you a smooth and memorable travel experience.
+            </p>
+          </div>
+          <div class="col-lg-7 offset-lg-1 fade-in-up" style="transition-delay:0.1s">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-year">Step 1 — Consultation </div>
+                  <h3 class="timeline-title">Understanding Your Needs</h3>
+                  <p class="timeline-desc">                  <p class="timeline-desc">We discuss your destination, budget, and travel preferences to plan the perfect trip.</p>                </p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-year">Step 2 — Planning</div>
+                  <h3 class="timeline-title">Customized Travel Plan</h3>
+                  <p class="timeline-desc">We create a personalized itinerary including flights, stays, and experiences.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-year">Step 3 — Booking & Visa</div>
+                  <h3 class="timeline-title">Hassle-Free Process</h3>
+                  <p class="timeline-desc">We handle bookings and assist with visa documentation smoothly.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-year">Step 4 — Travel & Support</div>
+                  <h3 class="timeline-title">Enjoy Your Journey</h3>
+                  <p class="timeline-desc">Travel with confidence while we provide 24/7 support throughout your trip.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team-section">
+      <div class="container">
+        <div class="text-center mb-5 fade-in-up">
+          <span class="section-eyebrow">Our Experts</span>
+          <h2 class="section-title">Meet our travel team</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-3 col-sm-6 fade-in-up" style="transition-delay:0.05s">
+            <div class="team-card">
+              <div class="team-avatar av-1">🎨</div>
+              <div class="team-name">Sravya</div>
+              <div class="team-role">Senior Travel Consultant</div>
+              <p class="team-bio">Senior Travel Consultant</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6 fade-in-up" style="transition-delay:0.1s">
+            <div class="team-card">
+              <div class="team-avatar av-2">⚡</div>
+              <div class="team-name">Pallavi</div>
+              <div class="team-role">Flight & Booking Specialist</div>
+              <p class="team-bio">Handles flight bookings and ensures the best deals for every destination.</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6 fade-in-up" style="transition-delay:0.15s">
+            <div class="team-card">
+              <div class="team-avatar av-3">🔮</div>
+              <div class="team-name">Nikhilesh</div>
+              <div class="team-role">Visa & Documentation Expert</div>
+              <p class="team-bio">Provides complete support for visa processing and travel documentation.</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6 fade-in-up" style="transition-delay:0.2s">
+            <div class="team-card">
+              <div class="team-avatar av-4">🌊</div>
+              <div class="team-name">Krishna</div>
+              <div class="team-role">Travel Experience Manager</div>
+              <p class="team-bio">Ensures every journey is seamless, memorable, and stress-free.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card fade-in-up">
+          <h2 class="cta-title">Ready to explore the world?</h2>
+          <p class="cta-sub">Let us help you plan your perfect trip — from destination to return, we’ve got you covered.</p>
+          <a href="contact.html" class="btn-ios-primary">Plan Your Trip →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-ios">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <div class="footer-brand">✦ Lumina</div>
+          <p class="footer-tagline">Your trusted partner in travel.</p>
+        </div>
+        <div class="col-6 col-lg-2 mb-4 mb-lg-0">
+          <div class="footer-heading">Pages</div>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="about.html" class="footer-link">About</a>
+          <a href="contact.html" class="footer-link">Contact</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Our Services</div>
+          <a href="#" class="footer-link">Travel Planning</a>
+          <a href="#" class="footer-link">Visa Assistance</a>
+          <a href="#" class="footer-link">Flight & Hotel Booking</a>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between flex-wrap gap-3">
+        <span>© 2025 Lumina. All rights reserved.</span>
+        <span>Crafted with ♥ — Love</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

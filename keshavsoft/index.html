@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lumina — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600;700&family=Nunito:wght@300;400;600;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: rgba(255,255,255,0.05);
+      --surface-hover: rgba(255,255,255,0.09);
+      --border: rgba(255,255,255,0.10);
+      --text: #f0f0f5;
+      --muted: rgba(240,240,245,0.55);
+      --accent1: #5e9bfc;
+      --accent2: #c97bfc;
+      --accent3: #5ef5c8;
+      --accent4: #fc9b5e;
+      --radius: 22px;
+      --radius-sm: 14px;
+      --blur: blur(28px);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── Ambient Background ── */
+    .bg-orbs {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.18;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 600px; height: 600px; background: var(--accent1); top: -150px; left: -100px; animation-delay: 0s; }
+    .orb-2 { width: 500px; height: 500px; background: var(--accent2); top: 30%; right: -150px; animation-delay: -6s; }
+    .orb-3 { width: 400px; height: 400px; background: var(--accent3); bottom: -100px; left: 30%; animation-delay: -12s; }
+
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.07); }
+    }
+
+    /* ── Navbar ── */
+    .navbar-ios {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 48px); max-width: 1100px;
+      background: rgba(10,10,15,0.65);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 28px;
+      z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .navbar-ios.scrolled {
+      background: rgba(10,10,15,0.85);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+
+    .nav-link-pill {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px 16px;
+      border-radius: 50px;
+      transition: all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+      letter-spacing: 0.01em;
+    }
+    .nav-link-pill:hover, .nav-link-pill.active {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .nav-link-pill.active {
+      background: linear-gradient(135deg, rgba(94,155,252,0.2), rgba(201,123,252,0.2));
+      color: var(--accent1);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff !important;
+      border-radius: 50px;
+      padding: 9px 22px !important;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(94,155,252,0.3);
+    }
+    .nav-cta:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 30px rgba(94,155,252,0.5);
+    }
+
+    /* ── Main Content Wrapper ── */
+    .page-content { position: relative; z-index: 1; padding-top: 110px; }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 92vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(94,155,252,0.12);
+      border: 1px solid rgba(94,155,252,0.25);
+      color: var(--accent1);
+      font-size: 0.8rem; font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 50px;
+      margin-bottom: 32px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: fadeSlideDown 0.8s cubic-bezier(0.25,0.46,0.45,0.94) both;
+    }
+    .badge-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent1);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+      animation: fadeSlideDown 0.9s cubic-bezier(0.25,0.46,0.45,0.94) 0.1s both;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent1) 0%, var(--accent2) 50%, var(--accent3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradientShift 4s ease-in-out infinite alternate;
+    }
+    @keyframes gradientShift {
+      from { background-position: 0% 50%; }
+      to   { background-position: 100% 50%; }
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 44px;
+      line-height: 1.75;
+      font-weight: 400;
+      animation: fadeSlideDown 1s cubic-bezier(0.25,0.46,0.45,0.94) 0.2s both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      animation: fadeSlideDown 1.1s cubic-bezier(0.25,0.46,0.45,0.94) 0.3s both;
+    }
+
+    .btn-ios-primary {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 38px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+      box-shadow: 0 6px 30px rgba(94,155,252,0.35);
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: 0.01em;
+    }
+    .btn-ios-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 45px rgba(94,155,252,0.5);
+      color: #fff;
+    }
+    .btn-ios-primary:active { transform: scale(0.97); }
+
+    .btn-ios-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 16px 38px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      backdrop-filter: var(--blur);
+      transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-ios-ghost:hover {
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.2);
+      color: var(--text);
+    }
+
+    /* ── Stats Row ── */
+    .stats-row {
+      display: flex; gap: 1px;
+      background: var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-top: 72px;
+      animation: fadeSlideUp 1.2s cubic-bezier(0.25,0.46,0.45,0.94) 0.4s both;
+    }
+    .stat-item {
+      flex: 1;
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      padding: 28px 24px;
+      text-align: center;
+      transition: background 0.3s ease;
+    }
+    .stat-item:hover { background: var(--surface-hover); }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+    .stat-label { color: var(--muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+
+    /* ── Section Title ── */
+    .section-eyebrow {
+      font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent1);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-body {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 520px;
+    }
+
+    /* ── Features Section ── */
+    .features-section { padding: 100px 0; }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 30px;
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      height: 100%;
+      transition: all 0.45s cubic-bezier(0.25,0.46,0.45,0.94);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255,255,255,0.18);
+      background: var(--surface-hover);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+    .feature-card:hover::before { transform: translateX(100%); }
+
+    .feature-icon {
+      width: 54px; height: 54px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 22px;
+    }
+    .icon-blue  { background: rgba(94,155,252,0.15); border: 1px solid rgba(94,155,252,0.25); }
+    .icon-purple{ background: rgba(201,123,252,0.15); border: 1px solid rgba(201,123,252,0.25); }
+    .icon-green { background: rgba(94,245,200,0.15); border: 1px solid rgba(94,245,200,0.25); }
+    .icon-orange{ background: rgba(252,155,94,0.15); border: 1px solid rgba(252,155,94,0.25); }
+    .icon-pink  { background: rgba(252,94,150,0.15); border: 1px solid rgba(252,94,150,0.25); }
+    .icon-teal  { background: rgba(94,200,252,0.15); border: 1px solid rgba(94,200,252,0.25); }
+
+    .feature-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .feature-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ── Showcase / Big Cards ── */
+    .showcase-section { padding: 80px 0; }
+
+    .big-card {
+      border-radius: 28px;
+      padding: 60px 52px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+      min-height: 340px;
+      display: flex; align-items: flex-end;
+      transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .big-card:hover { transform: scale(1.015); }
+
+    .big-card-1 { background: linear-gradient(135deg, #0f1b3d 0%, #1a0f3d 100%); border: 1px solid rgba(94,155,252,0.2); }
+    .big-card-2 { background: linear-gradient(135deg, #1d0f3d 0%, #0f2d2d 100%); border: 1px solid rgba(94,245,200,0.2); }
+
+    .big-card-bg {
+      position: absolute; inset: 0;
+      opacity: 0.07;
+      font-size: 14rem;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .big-card-content { position: relative; z-index: 1; }
+    .big-card-tag {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .tag-blue  { background: rgba(94,155,252,0.15); color: var(--accent1); border: 1px solid rgba(94,155,252,0.3); }
+    .tag-green { background: rgba(94,245,200,0.15); color: var(--accent3); border: 1px solid rgba(94,245,200,0.3); }
+
+    .big-card-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 2rem;
+      line-height: 1.15; margin-bottom: 14px;
+    }
+    .big-card-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 420px; }
+
+    .big-card-float {
+      position: absolute; right: 52px; top: 50%;
+      transform: translateY(-50%);
+      text-align: right;
+    }
+    .float-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 7rem; font-weight: 800;
+      opacity: 0.08; line-height: 1;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Footer ── */
+    .footer-ios {
+      border-top: 1px solid var(--border);
+      padding: 52px 0 40px;
+      margin-top: 80px;
+    }
+    .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .footer-tagline { color: var(--muted); font-size: 0.85rem; margin-bottom: 28px; }
+    .footer-link { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; display: block; margin-bottom: 10px; }
+    .footer-link:hover { color: var(--text); }
+    .footer-heading { font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 18px; }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 28px; margin-top: 40px; color: var(--muted); font-size: 0.8rem; }
+
+    /* ── Divider ── */
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0; }
+
+    /* ── Mobile Menu ── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; gap: 5px; cursor: pointer;
+      padding: 6px;
+      background: none; border: none;
+    }
+    .ham-line { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s ease; }
+
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+      .nav-links { display: none; }
+      .hero-title { font-size: 3rem; }
+      .stats-row { flex-direction: column; }
+      .big-card-float { display: none; }
+      .big-card { padding: 36px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient BG -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar-ios" id="mainNav">
+    <a href="index.html" class="nav-logo">✦ Lumina</a>
+    <div class="nav-links">
+      <a href="index.html"  class="nav-link-pill active">Home</a>
+      <a href="about.html"  class="nav-link-pill">About</a>
+      <a href="contact.html" class="nav-link-pill">Contact</a>
+      <a href="contact.html" class="nav-link-pill nav-cta">Get Started →</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </nav>
+
+  <!-- Page Content -->
+  <main class="page-content">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="badge-dot"></span> TRUSTED TRAVEL CONSULTANCY
+        </div>
+        <h1 class="hero-title">
+          Explore Beyond<br><span class="gradient-text">Boundaries</span>
+        </h1>
+        <p class="hero-sub">
+          Your trusted partner for seamless travel planning, visa assistance, and unforgettable journeys across the globe.
+        </p>
+        <div class="hero-actions">
+          <a href="about.html" class="btn-ios-primary"> Explore Packages</a>
+          <a href="contact.html" class="btn-ios-ghost">Plan Your Trip</a>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-num">500+</span>
+            <span class="stat-label">TRIPS PLANNED</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">50+</span>
+            <span class="stat-label">DESTINATIONS</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">24/7</span>
+            <span class="stat-label">SUPPORT</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">10+</span>
+            <span class="stat-label">YEARS EXPERIENCE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-5 fade-in-up">
+            <span class="section-eyebrow">What We Offer</span>
+            <h2 class="section-title">Travel services<br>designed for you</h2>
+          </div>
+          <div class="col-lg-5 offset-lg-1 d-flex align-items-center fade-in-up" style="transition-delay:0.1s">
+            <p class="section-body">
+              We provide end-to-end travel solutions including planning, visa assistance, bookings, and personalized packages — ensuring every journey is smooth and memorable.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4 fade-in-up" style="transition-delay:0.1s">
+            <div class="feature-card">
+              <div class="feature-icon icon-blue">🎨</div>
+              <h3 class="feature-title">Travel Planning</h3>
+              <p class="feature-desc">Personalized itineraries tailored to your dream destinations.</p>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in-up" style="transition-delay:0.15s">
+            <div class="feature-card">
+              <div class="feature-icon icon-purple">⚡</div>
+              <h3 class="feature-title">Visa Assistance</h3>
+              <p class="feature-desc">Complete visa support for hassle-free travel.</p>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in-up" style="transition-delay:0.2s">
+            <div class="feature-card">
+              <div class="feature-icon icon-green">📱</div>
+              <h3 class="feature-title">Flight Booking</h3>
+              <p class="feature-desc">Best flight deals at competitive prices.</p>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in-up" style="transition-delay:0.25s">
+            <div class="feature-card">
+              <div class="feature-icon icon-orange">🧩</div>
+              <h3 class="feature-title">Hotel Booking</h3>
+              <p class="feature-desc">Comfortable stays from budget to luxury.</p>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in-up" style="transition-delay:0.3s">
+            <div class="feature-card">
+              <div class="feature-icon icon-pink">🌙</div>
+              <h3 class="feature-title">24/7 Support</h3>
+              <p class="feature-desc">Always available to assist your journey.</p>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in-up" style="transition-delay:0.35s">
+            <div class="feature-card">
+              <div class="feature-icon icon-teal">🔗</div>
+              <h3 class="feature-title">Custom Packages</h3>
+              <p class="feature-desc">Trips designed just for you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase Section -->
+    <section class="showcase-section">
+      <div class="container">
+        <div class="big-card big-card-1 fade-in-up">
+          <div class="big-card-bg">🌍</div>
+          <div class="big-card-content">
+            <span class="big-card-tag tag-blue">Our Story</span>
+            <h2 class="big-card-title">Who are we,<br>and why travel matters</h2>
+            <p class="big-card-desc">Meet the team behind Lumina — a passionate team helping you explore the world with ease and confidence.</p>
+            <a href="about.html" class="btn-ios-primary mt-4 d-inline-block">Read More →</a>
+          </div>
+          <div class="big-card-float">
+            <div class="float-num">01</div>
+          </div>
+        </div>
+
+        <div class="big-card big-card-2 fade-in-up" style="transition-delay:0.1s">
+          <div class="big-card-bg">✉️</div>
+          <div class="big-card-content">
+            <span class="big-card-tag tag-green">Let's Connect</span>
+            <h2 class="big-card-title">Ready for your next adventure?<br>Let's travel together</h2>
+            <p class="big-card-desc">Reach out through our contact form — we're always excited to hear new ideas.</p>
+            <a href="contact.html" class="btn-ios-primary mt-4 d-inline-block">Contact Us →</a>
+          </div>
+          <div class="big-card-float">
+            <div class="float-num">02</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-ios">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <div class="footer-brand">✦ Lumina</div>
+          <p class="footer-tagline">Your trusted partner in travel.</p>
+        </div>
+        <div class="col-6 col-lg-2 mb-4 mb-lg-0">
+          <div class="footer-heading">Pages</div>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="about.html" class="footer-link">About</a>
+          <a href="contact.html" class="footer-link">Contact</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Our Services</div>
+          <a href="#" class="footer-link">Travel Planning</a>
+          <a href="#" class="footer-link">Visa Assistance</a>
+          <a href="#" class="footer-link">Flight & Hotel Booking</a>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <span>© 2025 Lumina. All rights reserved.</span>
+        <span>Crafted with ♥ — Love</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

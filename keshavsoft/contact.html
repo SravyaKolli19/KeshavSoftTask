@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lumina — Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: rgba(255,255,255,0.05);
+      --surface-hover: rgba(255,255,255,0.09);
+      --border: rgba(255,255,255,0.10);
+      --text: #f0f0f5;
+      --muted: rgba(240,240,245,0.55);
+      --accent1: #5e9bfc;
+      --accent2: #c97bfc;
+      --accent3: #5ef5c8;
+      --accent4: #fc9b5e;
+      --radius: 22px;
+      --radius-sm: 14px;
+      --blur: blur(28px);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:'Nunito',sans-serif; overflow-x:hidden; min-height:100vh; }
+
+    .bg-orbs { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+    .orb { position:absolute; border-radius:50%; filter:blur(90px); opacity:0.16; animation:drift 18s ease-in-out infinite alternate; }
+    .orb-1 { width:500px; height:500px; background:var(--accent3); top:-80px; left:-120px; animation-delay:0s; }
+    .orb-2 { width:450px; height:450px; background:var(--accent2); bottom:-80px; right:-80px; animation-delay:-7s; }
+    .orb-3 { width:350px; height:350px; background:var(--accent1); top:45%; left:45%; animation-delay:-3s; }
+    @keyframes drift { from{transform:translate(0,0) scale(1);} to{transform:translate(35px,25px) scale(1.06);} }
+
+    /* Navbar */
+    .navbar-ios { position:fixed; top:16px; left:50%; transform:translateX(-50%); width:calc(100% - 48px); max-width:1100px; background:rgba(10,10,15,0.65); backdrop-filter:var(--blur); -webkit-backdrop-filter:var(--blur); border:1px solid var(--border); border-radius:20px; padding:14px 28px; z-index:1000; display:flex; align-items:center; justify-content:space-between; transition:all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .navbar-ios.scrolled { background:rgba(10,10,15,0.88); box-shadow:0 8px 40px rgba(0,0,0,0.4); }
+    .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; background:linear-gradient(135deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+    .nav-links { display:flex; gap:8px; align-items:center; }
+    .nav-link-pill { color:var(--muted); text-decoration:none; font-weight:600; font-size:0.88rem; padding:8px 16px; border-radius:50px; transition:all 0.3s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .nav-link-pill:hover,.nav-link-pill.active { color:var(--text); background:var(--surface-hover); }
+    .nav-link-pill.active { background:linear-gradient(135deg,rgba(94,155,252,0.2),rgba(201,123,252,0.2)); color:var(--accent1); }
+    .nav-cta { background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#fff !important; border-radius:50px; padding:9px 22px !important; font-weight:700; font-size:0.85rem; box-shadow:0 4px 20px rgba(94,155,252,0.3); transition:all 0.3s ease; }
+    .nav-cta:hover { transform:scale(1.04); box-shadow:0 6px 30px rgba(94,155,252,0.5); }
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:6px; background:none; border:none; }
+    .ham-line { width:22px; height:2px; background:var(--text); border-radius:2px; }
+    @media(max-width:768px){ .nav-hamburger{display:flex;} .nav-links{display:none;} }
+
+    .page-content { position:relative; z-index:1; padding-top:110px; }
+    .divider { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); }
+
+    @keyframes fadeSlideDown { from{opacity:0;transform:translateY(-20px);} to{opacity:1;transform:translateY(0);} }
+    .fade-in-up { opacity:0; transform:translateY(28px); transition:opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .fade-in-up.visible { opacity:1; transform:translateY(0); }
+
+    /* Page Header */
+    .page-header { padding:80px 0 70px; text-align:center; animation:fadeSlideDown 0.9s cubic-bezier(0.25,0.46,0.45,0.94) both; }
+    .page-eyebrow { font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent3); margin-bottom:16px; display:block; }
+    .page-heading { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2.8rem,6vw,5rem); letter-spacing:-0.03em; line-height:1.05; margin-bottom:20px; }
+    .gradient-text { background:linear-gradient(135deg,var(--accent1) 0%,var(--accent2) 50%,var(--accent3) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-size:200% 200%; animation:gradientShift 4s ease-in-out infinite alternate; }
+    @keyframes gradientShift { from{background-position:0% 50%;} to{background-position:100% 50%;} }
+    .page-sub { color:var(--muted); font-size:1.1rem; max-width:500px; margin:0 auto; line-height:1.75; }
+
+    /* ── Contact Section ── */
+    .contact-section { padding:60px 0 100px; }
+
+    /* Info Panel */
+    .contact-info-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:44px 36px;
+      backdrop-filter:var(--blur);
+      height:100%;
+    }
+    .info-label { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent3); margin-bottom:18px; display:block; }
+    .info-heading { font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem; line-height:1.2; margin-bottom:16px; letter-spacing:-0.02em; }
+    .info-body { color:var(--muted); font-size:0.92rem; line-height:1.8; margin-bottom:36px; }
+
+    .contact-item {
+      display:flex; align-items:flex-start; gap:16px;
+      padding:18px 0;
+      border-bottom:1px solid var(--border);
+      transition:all 0.3s ease;
+    }
+    .contact-item:last-child { border-bottom:none; }
+    .contact-item:hover { padding-left:6px; }
+    .ci-icon {
+      width:42px; height:42px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem; flex-shrink:0;
+    }
+    .ci-blue  { background:rgba(94,155,252,0.12);  border:1px solid rgba(94,155,252,0.2); }
+    .ci-green { background:rgba(94,245,200,0.12); border:1px solid rgba(94,245,200,0.2); }
+    .ci-orange{ background:rgba(252,155,94,0.12); border:1px solid rgba(252,155,94,0.2); }
+    .ci-purple{ background:rgba(201,123,252,0.12); border:1px solid rgba(201,123,252,0.2); }
+    .ci-label { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:3px; }
+    .ci-value { font-weight:600; font-size:0.92rem; }
+
+    /* Social Row */
+    .social-row { display:flex; gap:10px; margin-top:32px; flex-wrap:wrap; }
+    .social-btn {
+      background:var(--surface-hover);
+      border:1px solid var(--border);
+      border-radius:50px;
+      padding:9px 18px;
+      font-size:0.8rem; font-weight:700; color:var(--muted);
+      text-decoration:none;
+      transition:all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+      display:flex; align-items:center; gap:7px;
+    }
+    .social-btn:hover { background:rgba(255,255,255,0.12); color:var(--text); transform:translateY(-2px); border-color:rgba(255,255,255,0.2); }
+
+    /* ── Form Card ── */
+    .form-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:44px 40px;
+      backdrop-filter:var(--blur);
+    }
+
+    .form-label-ios {
+      font-size:0.78rem; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.08em; color:var(--muted);
+      margin-bottom:8px; display:block;
+    }
+
+    .form-control-ios {
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--border);
+      border-radius:var(--radius-sm);
+      color:var(--text);
+      padding:15px 18px;
+      font-family:'Nunito',sans-serif;
+      font-size:0.92rem;
+      width:100%;
+      transition:all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+      outline:none;
+      -webkit-appearance:none;
+    }
+    .form-control-ios:focus {
+      border-color:rgba(94,155,252,0.5);
+      background:rgba(94,155,252,0.05);
+      box-shadow:0 0 0 3px rgba(94,155,252,0.12);
+    }
+    .form-control-ios::placeholder { color:rgba(240,240,245,0.3); }
+    textarea.form-control-ios { resize:none; min-height:140px; }
+
+    /* Select */
+    select.form-control-ios {
+      cursor:pointer;
+      appearance:none;
+      -webkit-appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(240,240,245,0.4)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;
+      background-position:calc(100% - 16px) 50%;
+    }
+    select.form-control-ios option { background:#1a1a24; color:var(--text); }
+
+    /* Budget pills */
+    .budget-pills { display:flex; gap:8px; flex-wrap:wrap; }
+    .budget-pill input[type="radio"] { display:none; }
+    .budget-pill label {
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--border);
+      border-radius:50px;
+      padding:9px 18px;
+      font-size:0.82rem; font-weight:700; color:var(--muted);
+      cursor:pointer;
+      transition:all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+      display:block;
+    }
+    .budget-pill input:checked + label {
+      background:linear-gradient(135deg,rgba(94,155,252,0.2),rgba(201,123,252,0.2));
+      border-color:rgba(94,155,252,0.4);
+      color:var(--accent1);
+    }
+    .budget-pill label:hover { background:var(--surface-hover); color:var(--text); }
+
+    /* Submit Button */
+    .btn-submit-ios {
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      color:#fff;
+      border:none;
+      border-radius:50px;
+      padding:17px 44px;
+      font-family:'Nunito',sans-serif;
+      font-weight:700; font-size:0.98rem;
+      cursor:pointer;
+      width:100%;
+      transition:all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+      box-shadow:0 6px 30px rgba(94,155,252,0.35);
+      letter-spacing:0.01em;
+      position:relative; overflow:hidden;
+    }
+    .btn-submit-ios::before {
+      content:'';
+      position:absolute; top:0; left:-100%; width:100%; height:100%;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition:left 0.5s ease;
+    }
+    .btn-submit-ios:hover { transform:translateY(-3px); box-shadow:0 12px 45px rgba(94,155,252,0.5); }
+    .btn-submit-ios:hover::before { left:100%; }
+    .btn-submit-ios:active { transform:scale(0.98); }
+
+    /* Success State */
+    .success-overlay {
+      display:none;
+      position:absolute; inset:0;
+      background:rgba(10,10,15,0.95);
+      backdrop-filter:var(--blur);
+      border-radius:var(--radius);
+      align-items:center; justify-content:center;
+      flex-direction:column;
+      text-align:center;
+      z-index:10;
+    }
+    .success-overlay.show { display:flex; animation:fadeIn 0.5s ease both; }
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+    .success-icon {
+      width:72px; height:72px; border-radius:50%;
+      background:linear-gradient(135deg,var(--accent3),var(--accent1));
+      display:flex; align-items:center; justify-content:center;
+      font-size:2rem; margin-bottom:24px;
+      animation:scaleIn 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;
+    }
+    @keyframes scaleIn { from{transform:scale(0);} to{transform:scale(1);} }
+    .success-title { font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem; margin-bottom:10px; }
+    .success-sub { color:var(--muted); font-size:0.92rem; max-width:280px; line-height:1.7; }
+
+    /* ── FAQ Section ── */
+    .faq-section { padding:60px 0 80px; }
+    .section-eyebrow { font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent1); margin-bottom:12px; display:block; }
+    .section-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:-0.02em; line-height:1.15; margin-bottom:16px; }
+
+    .faq-item {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius-sm);
+      margin-bottom:12px;
+      overflow:hidden;
+      backdrop-filter:var(--blur);
+      transition:border-color 0.3s ease;
+    }
+    .faq-item.open { border-color:rgba(94,155,252,0.3); }
+    .faq-trigger {
+      width:100%; background:none; border:none;
+      padding:22px 26px;
+      display:flex; align-items:center; justify-content:space-between;
+      cursor:pointer; text-align:left;
+      color:var(--text);
+      font-family:'Nunito',sans-serif; font-weight:700; font-size:0.95rem;
+      transition:all 0.3s ease;
+    }
+    .faq-trigger:hover { background:rgba(255,255,255,0.03); }
+    .faq-arrow {
+      width:26px; height:26px; border-radius:50%;
+      background:var(--surface-hover);
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0; font-size:0.7rem;
+      transition:all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+      color:var(--muted);
+    }
+    .faq-item.open .faq-arrow { transform:rotate(180deg); background:rgba(94,155,252,0.15); color:var(--accent1); }
+    .faq-body {
+      max-height:0; overflow:hidden;
+      transition:max-height 0.45s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .faq-item.open .faq-body { max-height:200px; }
+    .faq-content { padding:0 26px 22px; color:var(--muted); font-size:0.9rem; line-height:1.75; }
+
+    /* ── Map/Location Card ── */
+    .location-section { padding:40px 0 80px; }
+    .location-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:48px;
+      backdrop-filter:var(--blur);
+      display:flex; align-items:center; gap:40px; flex-wrap:wrap;
+    }
+    .location-map {
+      flex-shrink:0;
+      width:120px; height:120px; border-radius:22px;
+      background:linear-gradient(135deg,rgba(94,155,252,0.15),rgba(94,245,200,0.15));
+      border:1px solid rgba(94,155,252,0.2);
+      display:flex; align-items:center; justify-content:center;
+      font-size:3.5rem;
+    }
+    .location-detail { font-family:'Syne',sans-serif; font-weight:700; font-size:1.5rem; margin-bottom:8px; }
+    .location-sub { color:var(--muted); font-size:0.9rem; line-height:1.7; max-width:400px; }
+
+    /* ── Footer ── */
+    .footer-ios { border-top:1px solid var(--border); padding:52px 0 40px; margin-top:40px; }
+    .footer-brand { font-family:'Syne',sans-serif; font-weight:800; font-size:1.5rem; background:linear-gradient(135deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:10px; }
+    .footer-tagline { color:var(--muted); font-size:0.85rem; margin-bottom:28px; }
+    .footer-link { color:var(--muted); text-decoration:none; font-size:0.875rem; transition:color 0.2s; display:block; margin-bottom:10px; }
+    .footer-link:hover { color:var(--text); }
+    .footer-heading { font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); margin-bottom:18px; }
+    .footer-bottom { border-top:1px solid var(--border); padding-top:28px; margin-top:40px; color:var(--muted); font-size:0.8rem; }
+
+    @media(max-width:768px) {
+      .form-card { padding:30px 24px; }
+      .contact-info-card { padding:32px 24px; }
+      .location-card { padding:32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  </div>
+
+  <nav class="navbar-ios" id="mainNav">
+    <a href="index.html" class="nav-logo">✦ Lumina</a>
+    <div class="nav-links">
+      <a href="index.html"  class="nav-link-pill">Home</a>
+      <a href="about.html"  class="nav-link-pill">About</a>
+      <a href="contact.html" class="nav-link-pill active">Contact</a>
+      <a href="contact.html" class="nav-link-pill nav-cta">Get Started →</a>
+    </div>
+    <button class="nav-hamburger"><span class="ham-line"></span><span class="ham-line"></span><span class="ham-line"></span></button>
+  </nav>
+
+  <main class="page-content">
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <span class="page-eyebrow">Say Hello</span>
+        <h1 class="page-heading">Let's plan your next<br><span class="gradient-text">journey</span></h1>
+        <p class="page-sub">We're a message away. Tell us your dream destination and we'll plan the perfect trip for you.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+
+          <!-- Info Panel -->
+          <div class="col-lg-4 fade-in-up">
+            <div class="contact-info-card">
+              <span class="info-label">Contact Info</span>
+              <h2 class="info-heading">Let's plan<br>your<br>trip</h2>
+              <p class="info-body">Whether it's a quick question or a detailed brief — our inbox is always open.</p>
+
+              <div class="contact-item">
+                <div class="ci-icon ci-blue">📧</div>
+                <div>
+                  <div class="ci-label">Email</div>
+                  <div class="ci-value">travel@lumina.com</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="ci-icon ci-green">📱</div>
+                <div>
+                  <div class="ci-label">Phone</div>
+                  <div class="ci-value">+91 9998887776</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="ci-icon ci-orange">⏰</div>
+                <div>
+                  <div class="ci-label">Hours</div>
+                  <div class="ci-value">Mon–Fri, 9AM–6PM</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="ci-icon ci-purple">⚡</div>
+                <div>
+                  <div class="ci-label">Response</div>
+                  <div class="ci-value">Within 24 hours</div>
+                </div>
+              </div>
+
+              <div class="social-row">
+                <a href="#" class="social-btn">𝕏 Twitter</a>
+                <a href="#" class="social-btn">in LinkedIn</a>
+                <a href="#" class="social-btn">⬡ GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div class="col-lg-8 fade-in-up" style="transition-delay:0.1s">
+            <div class="form-card" style="position:relative;">
+              <!-- Success overlay -->
+              <div class="success-overlay" id="successOverlay">
+                <div class="success-icon">✓</div>
+                <h3 class="success-title">Message Sent!</h3>
+                <p class="success-sub">Thanks for reaching out. We'll be in touch within 24 hours.</p>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label-ios">Your Name</label>
+                  <input type="text" class="form-control-ios" placeholder="Sravya" id="firstName">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-ios">Destination</label>
+                  <input type="text" class="form-control-ios" placeholder="Kolli" id="lastName">
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label-ios">Email Address</label>
+                  <input type="email" class="form-control-ios" placeholder="Sravya@example.com" id="email">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-ios">Contact Number</label>
+                  <input type="tel" class="form-control-ios" placeholder="+91 9998887776" id="phone">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label-ios">Travel Type</label>
+                <select class="form-control-ios" id="service">
+                  <option value="" disabled selected>Select a service…</option>
+                  <option value="" disabled selected>Select your travel type...</option>
+                  <option>Domestic Travel</option>
+                  <option>International Travel</option>
+                  <option>Visa Assistance</option>
+                  <option>Honeymoon Packages</option>
+                  <option>Group Tours</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label-ios">Budget</label>
+                <div class="budget-pills">
+                  <div class="budget-pill"><input type="radio" name="budget" id="b1" value="<5k"><label for="b1">Under $5k</label></div>
+                  <div class="budget-pill"><input type="radio" name="budget" id="b2" value="5-15k"><label for="b2">$5k – $15k</label></div>
+                  <div class="budget-pill"><input type="radio" name="budget" id="b3" value="15-50k"><label for="b3">$15k – $50k</label></div>
+                  <div class="budget-pill"><input type="radio" name="budget" id="b4" value="50k+"><label for="b4">$50k+</label></div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label-ios">Travel Details</label>
+                <textarea class="form-control-ios" placeholder="Describe your idea, goals, and any specific requirements…" id="message"></textarea>
+              </div>
+
+              <button class="btn-submit-ios" id="submitBtn" onclick="handleSubmit()">
+                Send Message ✦
+              </button>
+
+              <p style="color:var(--muted);font-size:0.78rem;text-align:center;margin-top:18px;">
+                🔒 Your information is 100% private and never shared with third parties.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-5 mb-lg-0 fade-in-up">
+            <span class="section-eyebrow">Common Questions</span>
+            <h2 class="section-title">Frequently<br>asked</h2>
+            <p style="color:var(--muted);font-size:0.9rem;line-height:1.75;margin-top:14px;">Still have questions? Just send us a message and we'll clarify everything.</p>
+          </div>
+          <div class="col-lg-7 offset-lg-1 fade-in-up" style="transition-delay:0.1s">
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <button class="faq-trigger">
+                How long does travel planning take?
+                <span class="faq-arrow">▼</span>
+              </button>
+              <div class="faq-body">
+                <p class="faq-content">Most trips can be planned within 2–5 days depending on your destination and requirements.</p>
+              </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <button class="faq-trigger">
+                Do you offer international travel services?
+                <span class="faq-arrow">▼</span>
+              </button>
+              <div class="faq-body">
+                <p class="faq-content">Yes, we provide complete support for both domestic and international travel.</p>
+              </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <button class="faq-trigger">
+                What services do you provide?
+                <span class="faq-arrow">▼</span>
+              </button>
+              <div class="faq-body">
+                <p class="faq-content">We offer travel planning, visa assistance, flight bookings, hotel reservations, and customized packages.</p>
+              </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <button class="faq-trigger">
+                Do you assist with visa processing?
+                <span class="faq-arrow">▼</span>
+              </button>
+              <div class="faq-body">
+                <p class="faq-content">Yes, we provide complete guidance and support for visa applications and documentation.</p>
+              </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <button class="faq-trigger">
+                What payment methods do you accept?
+                <span class="faq-arrow">▼</span>
+              </button>
+              <div class="faq-body">
+                <p class="faq-content">We accept UPI, bank transfers, and credit/debit cards for your convenience.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section class="location-section">
+      <div class="container">
+        <div class="location-card fade-in-up">
+          <div class="location-map">🌏</div>
+          <div>
+            <div class="location-detail">Serving travelers worldwide</div>
+            <p class="location-sub">
+              We assist travelers across the globe with personalized travel planning, visa support, and booking services. Available 24/7 to ensure your journey is smooth and stress-free.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-ios">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <div class="footer-brand">✦ Lumina</div>
+          <p class="footer-tagline">Your trusted partner in travel.</p>
+        </div>
+        <div class="col-6 col-lg-2 mb-4 mb-lg-0">
+          <div class="footer-heading">Pages</div>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="about.html" class="footer-link">About</a>
+          <a href="contact.html" class="footer-link">Contact</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Our Services</div>
+          <a href="#" class="footer-link">Travel Planning</a>
+          <a href="#" class="footer-link">Visa Assistance</a>
+          <a href="#" class="footer-link">Flight & Hotel Booking</a>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between flex-wrap gap-3">
+        <span>© 2025 Lumina. All rights reserved.</span>
+        <span>Crafted with ♥ — Love</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+    // FAQ accordion
+    function toggleFAQ(item) {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Form submit
+    function handleSubmit() {
+      const firstName = document.getElementById('firstName').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const message  = document.getElementById('message').value.trim();
+
+      if (!firstName || !email || !message) {
+        // Shake animation on empty fields
+        [document.getElementById('firstName'), document.getElementById('email'), document.getElementById('message')].forEach(el => {
+          if (!el.value.trim()) {
+            el.style.borderColor = 'rgba(252,94,94,0.6)';
+            el.style.animation = 'shake 0.4s ease';
+            setTimeout(() => { el.style.animation = ''; el.style.borderColor = ''; }, 500);
+          }
+        });
+        return;
+      }
+
+      // Show success
+      document.getElementById('successOverlay').classList.add('show');
+    }
+  </script>
+  <style>
+    @keyframes shake {
+      0%,100%{transform:translateX(0);}
+      20%{transform:translateX(-6px);}
+      40%{transform:translateX(6px);}
+      60%{transform:translateX(-4px);}
+      80%{transform:translateX(4px);}
+    }
+  </style>
+</body>
+</html>
