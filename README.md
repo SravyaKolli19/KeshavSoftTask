@@ -53,7 +53,7 @@ project-folder/
 
 👉 github live link :
 ```
-https://github.com/SravyaKolli19/KeshavSoftTask
+https://github.com/SravyaKolli19/KeshavSoftTask1
 ```
 and  
 👉 netlify live link :
